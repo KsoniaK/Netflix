@@ -1,6 +1,6 @@
   .categories{
     display: flex;
-    overflow-y: hidden;
+    // overflow-y: hidden;
     position: relative;
     margin-bottom: 2rem;
     & h2{
@@ -32,18 +32,16 @@
     }
     .category{
       cursor: pointer;
+      padding-right: .5rem;
       &_container{
         position: relative;
         & img{
           height: 130px;
           width: 250px;
           object-fit: cover;
-          padding-right: 0.5rem;
           cursor: pointer;
           transition: transform 0.3s ease-in-out;
-          // @media (max-width: 600px){
-          //   width: 100%;
-          // }
+          border-radius: .7rem;
         }
         &:hover{
           transform: scale(1.1);

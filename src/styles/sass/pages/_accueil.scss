@@ -1,30 +1,37 @@
 .header_accueil{
-  position: fixed;
+  position: sticky;
   z-index: 3;
   width: 100%;
-  background: linear-gradient(180deg,rgba(0,0,0,.7) 10%,transparent);
+  transition: background-color 400ms cubic-bezier(0, 0, 1, 1);
 };
 main{
   .presentation{
-    position: relative;
+    margin: 8px 48px 36px;
+    /* Mobile */
+    @media (max-width: 600px) { 
+      margin: 8px 10px 36px;
+    }
     &-bg{
       width: 100%;
       height: 77vh;
       object-fit: cover;
       .presentation-bg-img{
         filter: brightness(0.7);
+        border-radius: 24px;
       }
     }
     &_replay-infos{
       position: absolute;
-      bottom: 45%;
-      right: 0%;
-      width: 15%;
+      bottom: 17%;
+      right: 7%;
+      padding: .3rem;
+      border-radius: 0.5rem;
       align-items: center;
       display: flex;
+      background-color: rgba(0, 0, 0, 0.5);
       /* Mobile */
       @media (max-width: 600px) { 
-        bottom: 20%;
+        bottom: 12%;
         right: 0%;
         width: 65%;
       }
@@ -46,20 +53,9 @@ main{
           }
         }
       & span{
-        border-left: 3px solid #dcdcdc;
         width: 100%;
-        background-color: rgba(51,51,51,.6);
         padding: 0.3rem;
       }
-    }
-    &::after{
-      content: "";
-      display: block;
-      width: 100%;
-      height: 3rem;
-      position: absolute;
-      bottom: 0%;
-      background: linear-gradient(180deg, rgba(31, 31, 31, 0), rgba(31, 31, 31, 0.5), #111);
     }
   }
   .categories-container{
@@ -81,11 +77,8 @@ main{
     & h2{
       margin-top: 0;
       margin-bottom: .7rem;
-      font-size: 1.3rem;
+      font-size: 1.5rem;
     }
-    // .no-results{
-    //   border: 1px solid red;
-    // }
     .carousel-arrow{
       position: absolute;
       bottom: 0%;
@@ -99,11 +92,15 @@ main{
         display: none;
       }
       & img{
-        width: 2rem;
-        filter: invert(95%) sepia(100%) saturate(19%) hue-rotate(357deg) brightness(106%) contrast(105%);
+        width: 1rem;
+        // filter: invert(95%) sepia(100%) saturate(19%) hue-rotate(357deg) brightness(106%) contrast(105%);
         align-self: center;
-        left: 30%;
         position: absolute;
+        border-radius: 1rem;
+        padding: 1rem .3rem 1rem .3rem;
+        right: 75%;
+        background-color: #e1e0e0;
+        transition: background-color 0.25s;
       }
     }
     .right{
@@ -111,10 +108,49 @@ main{
     }
   }
 }
-#liste-media{
+// #liste-media{
+//   display: flex;
+//   /* Mobile */
+//   @media (max-width: 600px) { 
+//     overflow-y: hidden;
+//   }
+// }
+
+#slider {
+  padding-top: 30px;
+  padding-bottom: 30px;
+  margin-top: -30px;    // Évite que le padding ne crée un trou vide au-dessus
+  margin-bottom: -30px; // Évite que le padding ne crée un trou vide en dessous
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+#liste-media {
   display: flex;
+  gap: 12px;
+
   /* Mobile */
   @media (max-width: 600px) { 
     overflow-y: hidden;
+  }
+
+  /* Animation sur chaque carte (uniquement sur ordinateur avec souris) */
+  @media (hover: hover) {
+    > * {
+      position: relative;
+      border-radius: 6px;
+      cursor: pointer;
+      z-index: 1;
+      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  box-shadow 0.35s ease,
+                  z-index 0s 0.35s;
+
+      &:hover {
+        transform: scale(1.15) translateY(-10px);
+        z-index: 10;
+        transition-delay: 0.15s, 0.15s, 0s;
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.75), 0 10px 10px rgba(0, 0, 0, 0.5);
+      }
+    }
   }
 }

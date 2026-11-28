@@ -16,7 +16,6 @@ function AccueilDetails({ imgAccueil, onInfosClick }) {
       {/* nom */}
       <div className='presentation_details-developpeur-name'>
         <img src={img("p.png")} alt='Logo initial "p"' />
-        <span>Sonia KECHIT</span>
       </div>
 
       <div>
@@ -41,7 +40,6 @@ function AccueilDetails({ imgAccueil, onInfosClick }) {
             className='presentation_details-buttons-second'
             onClick={onInfosClick}
           >
-            <img src={img("info.png")} alt='Lecture illustration' />
             <p>Plus d'infos</p>
           </button>
         </div>

@@ -6,7 +6,9 @@ import AccueilDetails from '../components/AccueilDetails';
 import Categories from '../components/Categories';
 import Carrousel from '../components/Carrousel';
 import Footer from '../layouts/Footer';
-import { Link } from 'react-router-dom';
+import { db } from '../firebase';
+import { doc, getDoc, setDoc, updateDoc, increment } from 'firebase/firestore';
+
 
 function Accueil() {
   const [selectedMedia, setSelectedMedia] = useState(null);
@@ -26,9 +28,11 @@ function Accueil() {
     );
   }, []);
 
-  // chargement des médias avec normalisation
+  // chargement des médias + récupération du compteur global unique + état local du visiteur
   useEffect(() => {
-    const normalized = data.projets.medias.map(m => {
+    const savedLikes = JSON.parse(localStorage.getItem("portfolio_likes")) || [];
+
+    const initial = data.projets.medias.map((m) => {
       let tagsNormalized = [];
 
       if (m.tags == null) {
@@ -51,19 +55,41 @@ function Accueil() {
         } catch (e) {
           tagsNormalized = [];
         }
-      } else {
-        tagsNormalized = [];
       }
 
       return {
         ...m,
-        like: Number(m.like) || 0,
-        isLiked: m.isLiked ?? false,
+        isLiked: savedLikes.includes(String(m.mediaId)), // Retient uniquement les clics de CE navigateur
+        like: 0,
         tags: tagsNormalized
       };
     });
 
-    setMedias(normalized);
+    setMedias(initial);
+
+    // 1 SEULE requête pour récupérer le compteur total du portfolio
+    async function loadGlobalCounter() {
+      try {
+        const docRef = doc(db, "stats", "portfolio");
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+          const total = Number(docSnap.data().totalLikes) || 0;
+          localStorage.setItem("portfolio_global_total", String(total));
+          setMedias(prev =>
+            prev.map((m, idx) => (idx === 0 ? { ...m, like: total } : m))
+          );
+        } else {
+          // Crée le compteur à 0 dans Firestore s'il n'existe pas encore
+          await setDoc(docRef, { totalLikes: 0 });
+        }
+      } catch (e) {
+        console.error("Erreur lecture Firebase :", e);
+      }
+    }
+
+
+    loadGlobalCounter();
   }, []);
 
   const sliderRef = useRef(null);
@@ -88,19 +114,47 @@ function Accueil() {
 
   const CloseModalCarousel = () => setSelectedMedia(null);
 
-  const HandleLike = (mediaId) => {
-    setMedias(prev =>
-      prev.map(m => {
-        if (m.mediaId !== mediaId) return m;
-        const alreadyLiked = m.isLiked === true;
+  const HandleLike = async (mediaId) => {
+    const idStr = String(mediaId);
+    const targetMedia = medias.find(m => String(m.mediaId) === idStr);
+    if (!targetMedia) return;
+
+    const alreadyLiked = targetMedia.isLiked === true;
+    const delta = alreadyLiked ? -1 : 1;
+    const newGlobalTotal = Math.max(0, totalLikes + delta);
+
+    // 1. Mise à jour immédiate à l'écran + sauvegarde locale
+    setMedias(prev => {
+      const updated = prev.map(m => {
+        if (String(m.mediaId) !== idStr) return m;
         return {
           ...m,
           isLiked: !alreadyLiked,
-          like: Number(m.like || 0) + (alreadyLiked ? -1 : 1)
+          like: Math.max(0, Number(m.like || 0) + delta)
         };
-      })
-    );
+      });
+
+      const likedIds = updated.filter(m => m.isLiked).map(m => String(m.mediaId));
+      localStorage.setItem("portfolio_likes", JSON.stringify(likedIds));
+      localStorage.setItem("portfolio_global_total", String(newGlobalTotal));
+      return updated;
+    });
+
+    // 2. Mise à jour permanente dans Firebase Firestore
+    try {
+      const docRef = doc(db, "stats", "portfolio");
+      await updateDoc(docRef, {
+        totalLikes: increment(delta)
+      });
+    } catch (e) {
+      console.error("Erreur mise à jour Firebase :", e);
+    }
   };
+
+
+
+
+
 
   const q = (searchValue || "").trim().toLowerCase();
   const filteredMedias = medias.filter(m => {
@@ -140,9 +194,6 @@ function Accueil() {
         </section>
 
         <div className='presentation_replay-infos'>
-          <Link to={"https://fr.legacy.reactjs.org/"} target='_blank'>
-            <img className='img-react' src={img("React-icon.png")} alt='documentation react' />
-          </Link>
           <span>{imgAccueil?.tags}</span>
         </div>
 

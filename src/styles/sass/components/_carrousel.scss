@@ -17,7 +17,7 @@
         width: 94%;
       }
       .closeModal-buton{
-        border: 1px solid white;
+        border: none;
         top: 12%;
         left: 71%;
         position: absolute;
@@ -26,6 +26,7 @@
         padding: 10px;
         border-radius: 75%;
         background-color: black;
+        z-index: 2;
         /* Tablette */
         @media (min-width: 601px) and (max-width: 1024px) {
           left: 88%;
@@ -55,7 +56,7 @@
           height: 50vh;
           object-fit: cover;
           border-radius: .5rem .5rem 0rem 0rem;
-          filter: brightness(50%);
+          // filter: brightness(50%);
         }
       }
       .div-media_details{
@@ -67,22 +68,48 @@
         }
         & h1{
           margin-top: 0;
+          text-shadow: 2px 4px 6px rgba(0, 0, 0, 0.35);
         }
-        .like-button_media{
-          border-radius: 50%;
-          width: 0%;
-          height: 45px;
-          background-color: black;
-          padding: 1.5rem;
-          transition: 0.2s ease;
-          & img{
-            filter: invert(100%) sepia(15%) saturate(0%) hue-rotate(7deg) brightness(102%) contrast(102%);
-            padding-right: 0;
-          }
-          & img.liked{
-            filter: brightness(0) saturate(100%) invert(23%) sepia(52%) saturate(3000%) hue-rotate(355deg) brightness(93%) contrast(105%);
+        & a{
+          text-decoration: none;
+        }
+        .like-button_media {
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        background-color: rgba(0, 0, 0, 0.7);
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        cursor: pointer;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+
+        &:hover {
+          transform: scale(1.1);
+        }
+
+        .thumb-icon {
+          fill: transparent;        // Vide par défaut
+          stroke: #ffffff;          // Contour blanc
+          stroke-width: 2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          transition: fill 0.25s ease, stroke 0.25s ease, transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        // État quand on clique sur J'aime
+        &.liked {
+
+          .thumb-icon {
+            fill: #ffffff;          // Le pouce se remplit en blanc (ou mettez #e50914 pour du rouge Netflix)
+            stroke: #ffffff;
+            transform: scale(1.15); // Petit effet pop au clic
           }
         }
+      }
+
       }
       .div-media_description{
         background-color: #181818;
@@ -92,13 +119,15 @@
         /* Mobile */
         @media (max-width: 600px) { 
           padding: 1rem;
+          display: block;
         }
         .resume-carousel{
-          width: 50%;
+          margin-right: 2rem;
+          @media (max-width: 600px) { 
+            margin-right: 0;
+          }
         }
         .tags{
-          width: 50%;
-          text-align: center;
           & p{
             color: grey;
           }

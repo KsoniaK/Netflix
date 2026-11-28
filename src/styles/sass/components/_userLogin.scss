@@ -1,36 +1,46 @@
 // section profil
-.profils{
-  display: flex;
-  justify-content: space-around;
-  .profil{
-    cursor: pointer;
-    &-img{
-      height: 10vw;
-      width: 10vw;
-      object-fit: cover;
-      border-radius: 4px;
-      /* Mobile */
-      @media (max-width: 600px) { 
-        height: 25vw;
-        width: 25vw;
+.main-profil{
+  background: radial-gradient( circle max(1600px, 125vmax) at 50% -54dvh, rgba(111, 24, 29, 0.8) 19%, rgba(56, 12, 15, 0.4) 60%, transparent 100% ), rgb(0, 0, 0);
+  .profils{
+    display: flex;
+    justify-content: space-around;
+    .profil{
+      padding: 2rem 1rem 2rem 1rem;
+      border-radius: 16px;
+      cursor: pointer;
+      &-img{
+        height: 10vw;
+        width: 10vw;
+        object-fit: cover;
+        border-radius: 12px;
+        /* Mobile */
+        @media (max-width: 600px) { 
+          height: 25vw;
+          width: 25vw;
+        }
+      }
+      &:hover{
+        background: rgba(255, 255, 255, 0.1);
+        color: rgb(255, 255, 255);
+        transition-duration: 0ms;
+      }
+      h2{
+        color: grey;
+        font-weight: 400;
+        font-size: 1.2rem;
+        margin: 0.5rem;
+      }
+      a{
+        text-decoration: none;
       }
     }
-    h2{
-      color: grey;
-      font-weight: 400;
-      font-size: 1.2rem;
-      margin: 0.5rem;
-    }
-    a{
-      text-decoration: none;
-    }
-  }
-  &:hover{
-    .profil-img{
-      background-color: white;
-    }
-    h2{
-      color: white;
+    &:hover{
+      .profil-img{
+        background-color: white;
+      }
+      h2{
+        color: white;
+      }
     }
   }
 }

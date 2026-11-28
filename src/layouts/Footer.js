@@ -26,12 +26,6 @@ function Footer() {
         </div>
       </div>
 
-      {/* <div>
-        <Link to={'https://github.com/KsoniaK/PortfolioNetflix'} target="_blank">
-          <button>Git repository</button>
-        </Link>
-      </div> */}
-
       <section className='mentions-footer'>
         <ul><li>React / Node</li></ul>
         <ul><li>Javascript</li></ul>
@@ -41,7 +35,7 @@ function Footer() {
       </section>
 
       <div>
-        <p>© 2025 Portfolio, Inc</p>
+        <p>© 2026 Portfolio, Inc</p>
       </div>
     </>
   );

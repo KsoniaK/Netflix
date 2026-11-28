@@ -16,7 +16,7 @@
   }
   .nav_logo{
     & img{
-      width: 7rem;
+      width: 6rem;
     }
   }
   .nav{
@@ -34,6 +34,7 @@
     &_menu{
       display: flex;
       justify-content: space-around;
+      gap: 10px;
       /* Mobile */
       @media (max-width: 600px) { 
         display: none;
@@ -45,10 +46,15 @@
       & a{
         text-decoration: none;
         margin-right: 1rem;
+        border-radius: 1.7rem;
+        padding: 1rem;
+      }
+      & a:hover{
+        background-color: rgba(255, 255, 255, 0.2)!important;
       }
       .nav_name{
         list-style-type: none;
-        color: #e5e5e5;
+        color: #BABABA;
         &:hover{
           color: white;
         }
@@ -57,8 +63,9 @@
     &_profil{
       display: flex;
       align-items: center;
-      width: 20%;
-      justify-content: space-evenly;
+      width: auto;
+      gap: 1.2rem;
+      justify-content: flex-end;
       /* Mobile */
       @media (max-width: 600px) { 
         width: 100%;
@@ -66,23 +73,55 @@
       }
       /* Tablette */
       @media (min-width: 601px) and (max-width: 1024px) {
-        width: 30%;
+        width: auto;
       }
-      .nav_search{
+      .nav_search {
         display: flex;
+        align-items: center;
+        padding: 1rem;
+        border: 1px solid transparent;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+
         @media (max-width: 600px) { 
           display: none;
         }
-        & input{
-          border: 1px solid white;
-          margin-left: -10rem;
-          margin-right: 1rem;
-          display: none;
-          // height: 2rem;
-          background-color: black;
-          color: white;
+
+        /* Cadre noir et bordure blanche quand la recherche est ouverte */
+        &.open {
+          border-color: gray;
+          background-color: rgba(0, 0, 0, 0.85);
+          border-radius: 2rem;
+        }
+
+        /* Loupe à gauche */
+        & img {
+          flex-shrink: 0;
+          width: 1.3rem !important;
+          height: 1.3rem;
+          object-fit: contain;
+          cursor: pointer;
+          margin-right: 0;
+        }
+
+        &.open img {
+          margin-right: 0.6rem;
+        }
+
+        /* Champ texte agrandi à droite de la loupe */
+        & input {
+          display: block;
+          border: none;
+          outline: none;
+          width: 240px; // Vous pouvez augmenter ce chiffre (ex: 280px) si vous le voulez encore plus large
+          height: 1.6rem;
+          margin: 0;
+          padding: 0;
+          background: transparent;
+          color: #ffffff;
+          font-size: 0.9rem;
         }
       }
+
       .total-likes{
       /* Mobile */
       @media (max-width: 600px) { 
@@ -95,46 +134,53 @@
         margin-right: 1rem;
       }
       &-img{
-        filter: invert(95%) sepia(100%) saturate(19%) hue-rotate(357deg) brightness(106%) contrast(105%);
-        width: 1.3rem!important;
+        filter: invert(60%) sepia(100%) saturate(19%) hue-rotate(357deg) brightness(106%) contrast(105%);
+        width: 1.5rem!important;
         margin-right: .5rem;
       }
       & img{
         width: 2rem;
+        border-radius: 5px;
         @media (max-width: 600px){
           width: 2.5rem;
         }
       }
-      .nav_tools{
+      .nav_tools {
         display: flex;
         align-items: center;
         cursor: pointer;
-        margin-right: 1rem;
-        &:hover ~ .nav_tools-details{
-          display: block;
-          transform: scale(1.15);
+        padding-right: 1rem;
+        &:hover {
+          background-color: rgba(128, 128, 128, 0.2);
+          border-radius: .5rem;
         }
-        &:hover > .nav_tools-img{
-          transform: rotate(180deg);
-        }
-        &-img{
+        &-img {
           filter: invert(95%) sepia(100%) saturate(19%) hue-rotate(357deg) brightness(106%) contrast(105%);
           width: .5rem;
           margin-left: .5rem;
-          @media (max-width: 600px){
+          transition: transform 0.2s ease;
+          &.open {
+            transform: rotate(180deg);
+          }
+          @media (max-width: 600px) {
             display: none;
           }
         }
       }
+
     }
     &_tools-details{
-      background-color: black;
+      background: #232323;
       position: fixed;
-      top: 6%;
       right: 5%;
       display: none;
       transition-property: transform;
       transition-duration: 1000ms;
+      border-radius: 1rem;
+      &.open {
+        display: block;
+        padding: 1rem;
+      }
       & ul{
       list-style: none;
       padding-left: 1rem;
@@ -142,9 +188,6 @@
       margin-bottom: 0;
       & a{
         text-decoration: none;
-        &:hover{
-          text-decoration: underline;
-        }
       }
         & li{
           display: flex;
@@ -169,9 +212,6 @@
           padding-top: 1rem;
           justify-content: center;
           text-decoration: none;
-        }
-        &:hover{
-          text-decoration: underline;
         }
       }
       &:hover{

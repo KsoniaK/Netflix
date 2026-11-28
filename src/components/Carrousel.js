@@ -30,12 +30,29 @@ function Carrousel({ media, onClose, onLike }) {
 
           {/* Boutons : Voir + Like */}
           <div className="presentation_details-buttons">
-            <a href={media.url} target="_blank" rel="noreferrer">
-              <button className="presentation_details-buttons-first">
-                <img src={img("play.png")} alt="lecture" />
-                <p>Voir</p>
-              </button>
-            </a>
+            {(() => {
+              const isExternal = /^https?:\/\//i.test(media.url || "");
+              const isPdf = /\.pdf$/i.test(media.url || "");
+              const finalUrl = isExternal
+                ? media.url
+                : process.env.PUBLIC_URL + (media.url?.startsWith("/") ? media.url : `/${media.url}`);
+
+              return (
+                <a
+                  href={finalUrl}
+                  target={isPdf ? undefined : "_blank"}
+                  rel={isPdf ? undefined : "noreferrer"}
+                  download={isPdf ? "Definir-les-besoins-pour-une-application-de-soutien-scolaire.pdf" : undefined}
+                >
+                  <button 
+                    className="presentation_details-buttons-first">
+                    <img src={img("play.png")} alt="lecture" />
+                    <p>{isPdf ? "Télécharger" : "Voir"}</p>
+                  </button>
+                </a>
+              );
+            })()}
+
 
             <button
               className={`presentation_details-buttons-first like-button_media ${
@@ -44,11 +61,14 @@ function Carrousel({ media, onClose, onLike }) {
               onClick={() => onLike(media.mediaId)}
               aria-pressed={media.isLiked}
             >
-              <img
-                className={media.isLiked ? "liked" : ""}
-                src={img("like.png")}
-                alt="j'aime"
-              />
+              <svg
+                className={`thumb-icon ${media.isLiked ? "liked" : ""}`}
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+              >
+                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+              </svg>
             </button>
           </div>
         </div>
