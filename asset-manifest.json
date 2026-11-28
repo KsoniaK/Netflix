@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/Netflix/static/css/main.ca56e6b6.css",
-    "main.js": "/Netflix/static/js/main.78293ed0.js",
+    "main.css": "/Netflix/static/css/main.4055bbe4.css",
+    "main.js": "/Netflix/static/js/main.1f7a9420.js",
     "index.html": "/Netflix/index.html",
-    "main.ca56e6b6.css.map": "/Netflix/static/css/main.ca56e6b6.css.map",
-    "main.78293ed0.js.map": "/Netflix/static/js/main.78293ed0.js.map"
+    "main.4055bbe4.css.map": "/Netflix/static/css/main.4055bbe4.css.map",
+    "main.1f7a9420.js.map": "/Netflix/static/js/main.1f7a9420.js.map"
   },
   "entrypoints": [
-    "static/css/main.ca56e6b6.css",
-    "static/js/main.78293ed0.js"
+    "static/css/main.4055bbe4.css",
+    "static/js/main.1f7a9420.js"
   ]
 }
