@@ -2,11 +2,12 @@ import { Navigate } from "react-router-dom";
 import "../styles/sass/components/_presentationDetails.scss";
 
 function AccueilDetails({ imgAccueil, onInfosClick }) {
-  function HandleOpenLink() {
-    if (imgAccueil?.url) {
-      window.open(imgAccueil.url, "_blank");
-    }
-  }
+  const isExternal = /^https?:\/\//i.test(imgAccueil?.url || "");
+  const isPdf = /\.pdf$/i.test(imgAccueil?.url || "");
+  const finalUrl = isExternal
+    ? imgAccueil.url
+    : process.env.PUBLIC_URL + (imgAccueil?.url?.startsWith("/") ? imgAccueil.url : `/${imgAccueil?.url}`);
+
 
   // Fonction pour récupérer les images depuis le dossier public
   const img = (name) => process.env.PUBLIC_URL + `/imgProjets/${name}`;
@@ -26,14 +27,19 @@ function AccueilDetails({ imgAccueil, onInfosClick }) {
         
         {/* boutons : lecture / infos */}
         <div className='presentation_details-buttons'>
-          {/* lecture */}
-          <button
-            className='presentation_details-buttons-first'
-            onClick={HandleOpenLink}
+        {/* lecture */}
+          <a
+            href={finalUrl}
+            target={isPdf ? undefined : "_blank"}
+            rel={isPdf ? undefined : "noreferrer"}
+            download={isPdf ? "Definir-les-besoins-pour-une-application-de-soutien-scolaire.pdf" : undefined}
           >
-            <img src={img("play.png")} alt='Lecture illustration' />
-            <p>Voir</p>
-          </button>
+            <button type="button" className='presentation_details-buttons-first'>
+              <img src={img("play.png")} alt='Lecture illustration' />
+              <p>{isPdf ? "Télécharger" : "Voir"}</p>
+            </button>
+          </a>
+
 
           {/* infos */}
           <button
